@@ -1,33 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Connect 4 Business Card</title>
-    <meta name="theme-color" content="#0f1113" />
-    <link rel="stylesheet" href="../../assets/css/theme.css" />
-    <link rel="stylesheet" href="../assets/css/project-page.css" />
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <noscript><style>body.booting > .wrap { visibility: visible; animation: none; }</style></noscript>
-  </head>
-  <body class="booting" data-navpath="~/portfolio/projects" data-navcmd="cd ~/portfolio/projects/connect-4-business-card &amp;&amp; cat README.md">
-    <div class="wrap">
-    <header class="term">
-      <span class="host"><b>aaron</b>@portfolio:<span class="muted">~/portfolio/projects/connect-4-business-card</span>$</span>
-      <nav class="primary" aria-label="Primary">
-        <a href="../../index.html">home</a>
-        <a href="../index.html">projects</a>
-        <a href="index.html" aria-current="page">connect-4-business-card</a>
-      </nav>
-    </header>
-
-    <main class="project-page">
-      <article class="project-page__content">
-        <h1 id="project-title">Connect 4 Business Card</h1>
-        <p class="meta"><span id="project-eyebrow">Embedded project</span><span id="project-status">Complete</span><span id="project-version"></span></p>
-
-        <img class="project-page__hero" id="project-hero" src="assets/images/card_front.jpeg" alt="Front of the Connect 4 business card" />
-
+---
+styles:
+  - assets/css/page.css
+---
         <p>Around 4 months ago, I found myself looking into networking events in order to connect with people in the embedded systems field. At the same time, I was being asked about my project portfolio during applications and interviews. I thought to address these, I could have a project which would serve both as a networking tool, and a convenient link to a project portfolio. I decided that an embedded systems based version of the classical business card would be a good way to present these, and set out to create a business card sized interactive project powered only using a coin cell battery.</p>
 
         <figure class="project-figure">
@@ -51,7 +25,7 @@
         <h2>Playing against the AI</h2>
         <div class="project-gallery">
           <figure class="project-figure">
-            <img src="assets/images/connect-4-game-2.png" alt="Another Connect 4 game state on the business card" />
+            <img sizes="(min-width: 760px) 332px, calc(100vw - 2rem)" src="assets/images/connect-4-game-2.png" alt="Another Connect 4 game state on the business card" />
             <figcaption>A game state shown on the LED matrix.</figcaption>
           </figure>
         </div>
@@ -74,17 +48,17 @@
         <p>The hardware architecture for this project is centered around the concept of power efficiency given the requirement of using the CR2032 battery. The chosen MCU is the STM32U073CCT6, one of ST’s power efficient microcontrollers which also provides other helpful features. The notable ones for this project are the voltage monitoring/BOR, 2 GPIO ports, the timer/DMA peripherals, and larger RAM than for the STM32U03xx line. As the LED matrix uses raw register writes, it is safer to isolate the entire operation to a port with nothing else on it. Since the debug port is on GPIOA, I chose GPIOB for the LED matrix operation, and GPIOA to handle the user input. The RAM is important to have headroom for the large stack utilisation of the recursive minimax move choice algorithm calls.</p>
 
         <figure class="project-figure">
-          <img src="assets/images/card_schematic.png" alt="Schematic for the Connect 4 business card" />
+          <img src="assets/images/card-schematic.png" alt="Schematic for the Connect 4 business card" />
           <figcaption>The schematic for the Connect 4 business card electronics.</figcaption>
         </figure>
 
         <div class="project-gallery">
           <figure class="project-figure">
-            <img src="assets/images/KiCAD_bcu_layout.png" alt="KiCad bottom copper layout for the Connect 4 business card" />
+            <img sizes="(min-width: 760px) 332px, calc(100vw - 2rem)" src="assets/images/kicad-bcu-layout.png" alt="KiCad bottom copper layout for the Connect 4 business card" />
             <figcaption>Bottom copper layout from the KiCad board design.</figcaption>
           </figure>
           <figure class="project-figure">
-            <img src="assets/images/KiCad_fcu_layout.png" alt="KiCad front copper layout for the Connect 4 business card" />
+            <img sizes="(min-width: 760px) 332px, calc(100vw - 2rem)" src="assets/images/kicad-fcu-layout.png" alt="KiCad front copper layout for the Connect 4 business card" />
             <figcaption>Front copper layout from the KiCad board design.</figcaption>
           </figure>
         </div>
@@ -92,7 +66,7 @@
         <p>Now that the concept has been proven, the next production run hardware version will focus on minimizing unnecessary components and bringing down the cost. This will involve removing the unused BOOT0 button, the USB-C port, and associated LDO. These components either were never within project scope, or meant to be used during hardware debugging. In this new version, a PMOS will be added for reverse polarity protection in the case where the battery is inserted in the wrong direction. The component labels will be removed for visual cleanliness, given that an automated assembly service is being used. Thought was given to implementing a built-in NFC antenna and IC in place of the QR code, but the layout and complexity were determined not to be justified by the improvement.</p>
 
         <figure class="project-figure">
-          <img src="assets/images/card_back.jpeg" alt="Back of the Connect 4 business card" />
+          <img src="assets/images/card-back.jpg" alt="Back of the Connect 4 business card" />
           <figcaption>The reverse side of the business card, designed to carry the project identity and information.</figcaption>
         </figure>
 
@@ -104,13 +78,4 @@
         <p>Many of the details I considered during the design process had little impact on the final system design. One example of this is the consideration given to the GPIO inputs default resistor configuration, where pull-downs were chosen to reduce the amount of leakage current. Another example of this is many of the connect 4 board functions, which use precomputed magic numbers and unwrapped algorithms in an attempt to optimise their implementation on the project’s MCU. These either have little impact, or in the case of the algorithms could be better optimized by the compiler. Rather than focusing on these optimisations, priority should have been given to getting a working prototype where required optimisations would be apparent.</p>
 
         <p>Overall, this project has been a good way to learn about low-level hardware control and algorithm implementation under real world constraints. Working around the power budget, board size, and cost all guided the project during development. I haven’t yet had the opportunity to hand these out, but that’s the next step once the next hardware version is ready. If you want one, don’t be afraid to reach out!</p>
-        <p class="muted prompt-end" aria-hidden="true">$ <span class="cursor"></span></p>
-      </article>
-    </main>
-
-    <a class="sticky-repo-link" id="project-github-link" href="https://github.com/AaroSnid/connect4-business-card" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-    <script src="../assets/js/render-project.js"></script>
-    <script src="../../assets/js/boot.js"></script>
-  </body>
-</html>
+        

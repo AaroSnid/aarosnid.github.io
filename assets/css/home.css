@@ -1,5 +1,5 @@
-/* Home page only. Fonts, colour tokens, header/nav and the man-page
-   section layout live in assets/css/theme.css. */
+/* Home page (index.html) only. Fonts, colour tokens, header/nav and the
+   man-page section layout live in theme.css. */
 
 .tagline { color: var(--accent); margin: 0 0 1.25rem; }
 .sub { color: var(--muted); }

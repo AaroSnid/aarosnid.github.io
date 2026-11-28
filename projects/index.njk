@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Projects | Aaron Snider
+description: Projects by Aaron Snider, Embedded Systems Developer and Hardware Designer.
+promptPath: ~/portfolio/projects
+navPath: ~/portfolio
+navCmd: cd ~/portfolio/projects && ls -la
+styles:
+  - /assets/css/listing.css
+---
+{#- Listing order comes from projects/manifest.json; details from each project.json. #}
+      <main>
+        <h1 class="listing-title">Projects</h1>
+        <section class="listing">
+          {%- for p in projects %}
+          <a class="entry" href="/projects/{{ p.slug }}/" aria-label="Open {{ p.title }}">
+            <span class="name">{{ p.slug }}</span>
+            {%- if p.tag %} <span class="tag">{{ p.tag }}</span>{% endif %}
+            <span class="desc">{{ p.tagline }}</span>
+          </a>
+          {%- else %}
+          <div class="empty-state">No projects are currently listed.</div>
+          {%- endfor %}
+        </section>
+        <p class="muted prompt-end" aria-hidden="true">$ <span class="cursor"></span></p>
+      </main>

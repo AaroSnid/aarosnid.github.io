@@ -4,12 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Aaron — professional site">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0f1419">
   <title>Aaron</title>
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ site.name }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% ogImage site.image, site.imageAlt %}
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="to-main" href="../" aria-label="To main page">
+  <a class="to-main" href="../../" aria-label="To main page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M19 12H5"/>
       <path d="m12 19-7-7 7-7"/>
@@ -18,11 +27,13 @@
   <main class="landing">
     <img
       class="profile-photo"
-      src="../assets/images/profile-picture.jpg"
+      src="../../assets/images/profile-picture.jpg"
       alt="Aaron"
-      width="140"
-      height="140"
-      onerror="this.onerror=null;this.src='../assets/images/profile-placeholder.svg';"
+      eleventy:widths="280,420"
+      sizes="140px"
+      loading="eager"
+      fetchpriority="high"
+      onerror="this.onerror=null;this.src='../../assets/images/profile-placeholder.svg';"
     >
 
     <nav class="external-links" aria-label="Contact and profiles">
@@ -59,7 +70,7 @@
     </nav>
 
     <nav class="site-links" aria-label="On this site">
-      <a class="site-link" href="../projects/digital-etch-a-sketch/">Interesting project ⟶</a>
+      <a class="site-link" href="../../projects/digital-etch-a-sketch/">Interesting project ⟶</a>
       <a class="site-link" href="https://github.com/AaroSnid/connect4-business-card" target="_blank" rel="noopener noreferrer">What I am working on now ⟶</a>
     </nav>
   </main>

@@ -1,0 +1,29 @@
+---
+# Old URLs that moved. Each `from` gets a tiny page that forwards to `to`,
+# keeping the query string and hash, so existing links keep working.
+pagination:
+  data: redirects
+  size: 1
+  alias: redirect
+redirects:
+  - from: /mobile_landing/
+    to: /r/mobile-landing/
+  - from: /mobile-landing/
+    to: /r/mobile-landing/
+permalink: "{{ redirect.from }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Redirecting…</title>
+  <link rel="canonical" href="{{ site.url }}{{ redirect.to }}">
+  <meta http-equiv="refresh" content="0; url={{ redirect.to }}">
+  <script>location.replace("{{ redirect.to }}" + location.search + location.hash);</script>
+</head>
+<body>
+  <p><a href="{{ redirect.to }}">{{ site.url }}{{ redirect.to }}</a></p>
+</body>
+</html>

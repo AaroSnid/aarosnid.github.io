@@ -1,25 +1,28 @@
-/* Individual project pages (projects/<slug>/index.html): README / man-style
-   article. Base theme: /assets/css/theme.css. */
+/* Project pages (projects/<slug>/index.html, layout _includes/layouts/project.njk):
+   README / man-style article. Base theme: theme.css. */
 
-.project-page__content p { max-width: 74ch; }
-.project-page__content h1 { margin-bottom: 0.6rem; }
+.project-content p { max-width: 74ch; }
+.project-content h1 { margin-bottom: 0.6rem; }
 
-/* "Embedded project · Completed · Version 1"; empty spans are skipped */
-.meta { color: var(--muted); margin: 0 0 1.25rem; }
-.meta > span:empty { display: none; }
-.meta > span:not(:first-child):not(:empty)::before { content: " · "; color: var(--dim); }
+/* "Embedded project · Completed · Version 1" */
+.project-meta { color: var(--muted); margin: 0 0 1.25rem; }
+.project-meta > span + span::before { content: " · "; color: var(--dim); }
 
-/* images: shown whole (no cropping), framed like terminal output */
-.project-page__hero,
+/* images: shown whole (no cropping), framed like terminal output.
+   Width comes from the width/height attributes the build adds, scaled down
+   by max-width + height:auto, so space is reserved before the file loads.
+   object-fit keeps proportions if max-height ever clamps a tall image. */
+.project-hero,
 .project-figure img,
 .project-gallery img {
-  width: auto;
   max-width: 100%;
+  height: auto;
   max-height: 36rem;
+  object-fit: contain;
   border: 1px solid var(--line);
   background: #000;
 }
-.project-page__hero { margin: 0 0 1.75rem; }
+.project-hero { margin: 0 0 1.75rem; }
 
 .project-figure { margin: 1.5rem 0 1.25rem; }
 .project-figure figcaption,

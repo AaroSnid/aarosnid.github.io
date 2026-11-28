@@ -1,0 +1,85 @@
+{#-
+  Shared page shell: <head> metadata, terminal header + nav, boot script.
+
+  Pages set (front matter):
+    title, description        <title> / meta description / share previews
+    section                   "home" | "projects": which nav item is current
+    promptPath                header prompt path, e.g. "~/portfolio"
+    navPath, navCmd           boot.js transition prompt + typed command
+    styles                    extra stylesheets for this page (project pages
+                              also get /assets/css/project.css automatically)
+    isHome                    full boot sequence + Person structured data
+    shareImage, shareImageAlt optional preview image (defaults to site.image)
+
+  Project pages get all of these from `project` (projects.11tydata.js).
+-#}
+{%- if project -%}
+  {%- set pageTitle = project.title + " | " + site.name -%}
+  {%- set pageDescription = project.tagline -%}
+  {%- set pagePrompt = "~/portfolio/projects/" + project.slug -%}
+  {%- set pageNavPath = "~/portfolio/projects" -%}
+  {%- set pageNavCmd = "cd ~/portfolio/projects/" + project.slug + " && cat README.md" -%}
+  {%- set pageImage = project.mainImage -%}
+  {%- set pageImageAlt = project.mainImageAlt -%}
+  {%- set pageType = "article" -%}
+{%- else -%}
+  {%- set pageTitle = title -%}
+  {%- set pageDescription = description or site.description -%}
+  {%- set pagePrompt = promptPath -%}
+  {%- set pageNavPath = navPath -%}
+  {%- set pageNavCmd = navCmd -%}
+  {%- set pageImage = shareImage -%}
+  {%- set pageImageAlt = shareImageAlt -%}
+  {%- set pageType = "website" -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{{ pageTitle | escape }}</title>
+    <meta name="description" content="{{ pageDescription | escape }}" />
+    <meta name="author" content="{{ site.name }}" />
+    <meta name="theme-color" content="#0f1113" />
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
+    <meta property="og:type" content="{{ pageType }}" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:title" content="{{ pageTitle | escape }}" />
+    <meta property="og:description" content="{{ pageDescription | escape }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    {% ogImage pageImage or site.image, pageImageAlt or site.imageAlt %}
+    <meta name="twitter:card" content="{{ 'summary_large_image' if pageImage else 'summary' }}" />
+
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/theme.css" />
+    {%- if project %}
+    <link rel="stylesheet" href="/assets/css/project.css" />
+    {%- endif %}
+    {%- for href in styles %}
+    <link rel="stylesheet" href="{{ href }}" />
+    {%- endfor %}
+    <noscript><style>body.booting > .wrap { visibility: visible; animation: none; }</style></noscript>
+    {%- if isHome %}
+    <script type="application/ld+json">{{ site.personJsonLd | dump | safe }}</script>
+    {%- endif %}
+  </head>
+  <body class="booting"{% if isHome %} data-home="1"{% endif %} data-navpath="{{ pageNavPath | escape }}" data-navcmd="{{ pageNavCmd | escape }}">
+    <div class="wrap">
+      <header class="term">
+        <span class="host"><b>aaron</b>@portfolio:<span class="muted">{{ pagePrompt }}</span>$</span>
+        <nav class="primary" aria-label="Primary">
+          <a href="/"{% if section == "home" %} aria-current="page"{% endif %}>home</a>
+          <a href="/projects/"{% if section == "projects" and not project %} aria-current="page"{% endif %}>projects</a>
+          {%- if project %}
+          <a href="{{ page.url }}" aria-current="page">{{ project.slug }}</a>
+          {%- endif %}
+        </nav>
+      </header>
+
+{{ content | safe }}
+    </div>
+    <script src="/assets/js/boot.js"></script>
+  </body>
+</html>

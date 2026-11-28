@@ -1,39 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Digital Etch-A-Sketch</title>
-    <meta name="theme-color" content="#0f1113" />
-    <link rel="stylesheet" href="../../assets/css/theme.css" />
-    <link rel="stylesheet" href="../assets/css/project-page.css" />
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <noscript><style>body.booting > .wrap { visibility: visible; animation: none; }</style></noscript>
-  </head>
-  <body class="booting" data-navpath="~/portfolio/projects" data-navcmd="cd ~/portfolio/projects/digital-etch-a-sketch &amp;&amp; cat README.md">
-    <div class="wrap">
-    <header class="term">
-      <span class="host"><b>aaron</b>@portfolio:<span class="muted">~/portfolio/projects/digital-etch-a-sketch</span>$</span>
-      <nav class="primary" aria-label="Primary">
-        <a href="../../index.html">home</a>
-        <a href="../index.html">projects</a>
-        <a href="index.html" aria-current="page">digital-etch-a-sketch</a>
-      </nav>
-    </header>
-
-    <main class="project-page">
-      <article class="project-page__content">
-        <h1 id="project-title">Digital Etch-A-Sketch</h1>
-        <p class="meta"><span id="project-eyebrow">Embedded prototype</span><span id="project-status">Complete</span><span id="project-version"></span></p>
-
-        <img class="project-page__hero" id="project-hero" src="assets/images/main.png" alt="Digital Etch-A-Sketch board and display" />
-
+---
+---
         <p>During a previous Co-op term, the company ran a small design challenge for the interns to design an electronic Etch-A-Sketch, and I decided to use this opportunity to learn PCB design. This project taught me PCB design the hard way, including an initial version which melted its own solder joints.</p>
 
         <p>The Etch-A-Sketch traditionally uses a simple interface of two knobs and a “cursor” which scrapes powder off the back side of the screen to draw, and a shaking gesture to “erase” your drawing by reapplying the powder. My adaptation aims to recreate the basic elements, while taking advantage of the capabilities enabled by a digital version. This means implementation of the simple cursor controls and motion enabled erase, with some additional quality of life features.</p>
 
         <figure class="project-figure">
-          <img src="assets/images/sketch-demo.jpeg" alt="Digital Etch-A-Sketch displaying a line drawing" />
+          <img src="assets/images/sketch-demo.jpg" alt="Digital Etch-A-Sketch displaying a line drawing" />
           <figcaption>Testing the drawing interface on the assembled display.</figcaption>
         </figure>
 
@@ -56,7 +28,7 @@
         <p>The hardware design for this project was a challenge. As this was my introduction to PCB design, I was learning to use the tools at the same time as making the design. The designs for both versions were done in KiCad, but beyond that the part selection, sourcing, and manufacturing service selection proved to be challenging in their own right. The general implementation was for a 2 x AA battery power with a boost converter circuit to get up to 3.3V, various external components (QSPI flash memory, 6-axis IMU, rotary encoders) connected to the MCU, and using the male pins built onto both sides of the LCD screen module for mounting the screen. The board is sized appropriately to be held and used independently of any external enclosures or connections, including the placement of the rotary encoders.</p>
 
         <figure class="project-figure">
-          <img src="assets/images/pcb_rev0.JPG" alt="Annotated Rev0 PCB showing the original hardware layout" />
+          <img src="assets/images/pcb-rev0.jpg" alt="Annotated Rev0 PCB showing the original hardware layout" />
           <figcaption>Rev0 annotated board: red marks the DC-DC boost circuit, yellow marks the 6 axis IMU, and purple marks the AA battery connection.</figcaption>
         </figure>
 
@@ -81,13 +53,4 @@
         <p>Despite the unfortunate failure of the initial hardware version, it was likely doomed from the start. It did not have the proper connections to the boot configuration pins, which likely would have prevented normal operation. Other factors such as the unnecessary power boot circuit, the inverse polarity connection, and the unmatched SPI traces are oversights which in hindsight seem obvious with little precursory research, but at the time had not been obvious mistakes. These were resolved with the first revision, but hopefully similar mistakes will not be made in future projects, where I can draw on the knowledge gained here, and the research phase of hardware development to be more comprehensive.</p>
 
         <p>Overall, this project served as a great introduction to PCB design. I'm particularly proud of the hardware design, since this was my first time designing a PCB from scratch, and the current board fully meets the original design specs. It's also become something fun to show off: family members who remember the original toy get a kick out of seeing this digital version in action.</p>
-        <p class="muted prompt-end" aria-hidden="true">$ <span class="cursor"></span></p>
-      </article>
-    </main>
-
-    <a class="sticky-repo-link" id="project-github-link" href="https://github.com/aarosnid/Digital-Etch-A-Sketch" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-    <script src="../assets/js/render-project.js"></script>
-    <script src="../../assets/js/boot.js"></script>
-  </body>
-</html>
+        

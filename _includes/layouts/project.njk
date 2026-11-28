@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+---
+{#-
+  Project page: title, meta line and hero image come from the project's
+  project.json; the page's own index.html is only the article body.
+-#}
+      <main class="project-page">
+        <article class="project-content">
+          <h1>{{ project.title }}</h1>
+          {%- if project.category or project.status or project.version %}
+          <p class="project-meta">
+            {%- for part in [project.category, project.status, project.version] %}{% if part %}<span>{{ part }}</span>{% endif %}{% endfor -%}
+          </p>
+          {%- endif %}
+          {%- if project.mainImage %}
+
+          <img class="project-hero" src="{{ project.mainImage }}" alt="{{ project.mainImageAlt | escape }}" loading="eager" fetchpriority="high" />
+          {%- endif %}
+
+{{ content | safe }}
+          <p class="muted prompt-end" aria-hidden="true">$ <span class="cursor"></span></p>
+        </article>
+      </main>
+
+      <a class="sticky-repo-link" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">{{ project.githubLabel }}</a>

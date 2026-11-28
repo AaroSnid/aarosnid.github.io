@@ -1,0 +1,9 @@
+# Eleventy build output (deployed by .github/workflows/deploy.yml)
+_site/
+
+# Dependencies
+node_modules/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db

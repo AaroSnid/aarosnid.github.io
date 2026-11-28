@@ -1,5 +1,5 @@
-/* Projects listing (projects/index.html). Base theme: /assets/css/theme.css.
-   Entries are built by assets/js/render-home.js. */
+/* Projects listing (projects/index.njk). Base theme: theme.css.
+   Entries are generated at build time from projects/manifest.json. */
 
 .listing-title { margin-bottom: 1rem; }
 

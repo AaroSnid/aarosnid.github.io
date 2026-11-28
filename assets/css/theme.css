@@ -1,10 +1,11 @@
 /* Site-wide theme: retro terminal / man-page.
    Single source of truth for fonts, colour tokens, base typography, the
    terminal header + nav, man-page sections, and the boot overlay.
-   Linked first by every page; page-specific sheets layer on top:
-     /styles.css                              home page
-     /projects/assets/css/projects-home.css   projects listing
-     /projects/assets/css/project-page.css    individual project pages */
+   Linked first by every page (_includes/layouts/base.njk); page-specific
+   sheets in this folder layer on top:
+     home.css      home page
+     listing.css   projects listing
+     project.css   project pages (plus optional projects/<slug>/assets/css/page.css) */
 
 /* JetBrains Mono, served locally (OFL, see ../fonts/OFL.txt).
    Every weight used below has its own face so nothing is faux-bolded. */
@@ -76,6 +77,9 @@ body::after {
 }
 
 img { display: block; max-width: 100%; height: auto; }
+/* The build wraps images in <picture> for AVIF/WebP; keep it out of layout
+   so the <img> sizes and positions exactly as if it stood alone. */
+picture { display: contents; }
 
 .wrap {
   max-width: var(--maxw);
