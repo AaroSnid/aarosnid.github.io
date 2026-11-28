@@ -1,6 +1,6 @@
 # aarosnid.github.io
 
-Aaron Snider's portfolio. Built with [Eleventy](https://www.11ty.dev/) and
+Built with [Eleventy](https://www.11ty.dev/) and
 deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to
 `main`. The built output (`_site/`) is never committed.
 
