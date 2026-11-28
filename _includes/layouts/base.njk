@@ -4,7 +4,7 @@
   Pages set (front matter):
     title, description        <title> / meta description / share previews
     section                   "home" | "projects": which nav item is current
-    promptPath                header prompt path, e.g. "~/portfolio"
+    promptPath                header prompt path, e.g. "~/portfolio/projects"
     navPath, navCmd           boot.js transition prompt + typed command
     styles                    extra stylesheets for this page (project pages
                               also get /assets/css/project.css automatically)
@@ -18,7 +18,7 @@
   {%- set pageDescription = project.tagline -%}
   {%- set pagePrompt = "~/portfolio/projects/" + project.slug -%}
   {%- set pageNavPath = "~/portfolio/projects" -%}
-  {%- set pageNavCmd = "cd ~/portfolio/projects/" + project.slug + " && cat README.md" -%}
+  {%- set pageNavCmd = "cd " + project.slug + " && less README.md" -%}
   {%- set pageImage = project.mainImage -%}
   {%- set pageImageAlt = project.mainImageAlt -%}
   {%- set pageType = "article" -%}
